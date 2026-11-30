@@ -1,0 +1,481 @@
+{
+  "cleaning_cases": [
+    {
+      "id": "perplexity_host",
+      "detected": "perplexity.ai",
+      "stated": "",
+      "expect": {
+        "detected": "perplexity",
+        "stated": null,
+        "final": "perplexity"
+      }
+    },
+    {
+      "id": "perplexity_www",
+      "detected": "www.perplexity.ai",
+      "stated": "",
+      "expect": {
+        "detected": "perplexity",
+        "stated": null,
+        "final": "perplexity"
+      }
+    },
+    {
+      "id": "chatgpt_new_domain",
+      "detected": "chatgpt.com",
+      "stated": "",
+      "expect": {
+        "detected": "chatgpt",
+        "stated": null,
+        "final": "chatgpt"
+      }
+    },
+    {
+      "id": "chatgpt_old_domain",
+      "detected": "chat.openai.com",
+      "stated": "",
+      "expect": {
+        "detected": "chatgpt",
+        "stated": null,
+        "final": "chatgpt"
+      }
+    },
+    {
+      "id": "gemini_host",
+      "detected": "gemini.google.com",
+      "stated": "",
+      "expect": {
+        "detected": "gemini",
+        "stated": null,
+        "final": "gemini"
+      }
+    },
+    {
+      "id": "linkedin_host",
+      "detected": "www.linkedin.com",
+      "stated": "",
+      "expect": {
+        "detected": "linkedin",
+        "stated": null,
+        "final": "linkedin"
+      }
+    },
+    {
+      "id": "instagram_redirect",
+      "detected": "l.instagram.com",
+      "stated": "",
+      "expect": {
+        "detected": "instagram",
+        "stated": null,
+        "final": "instagram"
+      }
+    },
+    {
+      "id": "utm_value_plain",
+      "detected": "perplexity",
+      "stated": "",
+      "expect": {
+        "detected": "perplexity",
+        "stated": null,
+        "final": "perplexity"
+      }
+    },
+    {
+      "id": "unknown_host",
+      "detected": "somerandomblog.com",
+      "stated": "",
+      "expect": {
+        "detected": "somerandomblog.com",
+        "stated": null,
+        "final": "somerandomblog.com"
+      }
+    },
+    {
+      "id": "direct_word",
+      "detected": "direct",
+      "stated": "",
+      "expect": {
+        "detected": "direct",
+        "stated": null,
+        "final": "direct"
+      }
+    },
+    {
+      "id": "empty_everything",
+      "detected": "",
+      "stated": "",
+      "expect": {
+        "detected": "direct",
+        "stated": null,
+        "final": "direct"
+      }
+    },
+    {
+      "id": "none_detected",
+      "detected": null,
+      "stated": null,
+      "expect": {
+        "detected": "direct",
+        "stated": null,
+        "final": "direct"
+      }
+    },
+    {
+      "id": "uppercase_host",
+      "detected": "PERPLEXITY.AI",
+      "stated": "",
+      "expect": {
+        "detected": "perplexity",
+        "stated": null,
+        "final": "perplexity"
+      }
+    },
+    {
+      "id": "stated_overrides",
+      "detected": "direct",
+      "stated": "ChatGPT",
+      "expect": {
+        "detected": "direct",
+        "stated": "chatgpt",
+        "final": "chatgpt"
+      }
+    },
+    {
+      "id": "stated_alias_gpt",
+      "detected": "direct",
+      "stated": "gpt",
+      "expect": {
+        "detected": "direct",
+        "stated": "chatgpt",
+        "final": "chatgpt"
+      }
+    },
+    {
+      "id": "stated_alias_spaced",
+      "detected": "direct",
+      "stated": "Chat   GPT",
+      "expect": {
+        "detected": "direct",
+        "stated": "chatgpt",
+        "final": "chatgpt"
+      }
+    },
+    {
+      "id": "stated_whitespace",
+      "detected": "perplexity.ai",
+      "stated": " Perplexity ",
+      "expect": {
+        "detected": "perplexity",
+        "stated": "perplexity",
+        "final": "perplexity"
+      }
+    },
+    {
+      "id": "stated_differs",
+      "detected": "perplexity.ai",
+      "stated": "a friend",
+      "expect": {
+        "detected": "perplexity",
+        "stated": "a friend",
+        "final": "a friend"
+      }
+    },
+    {
+      "id": "stated_whitespace_only",
+      "detected": "chatgpt.com",
+      "stated": "   ",
+      "expect": {
+        "detected": "chatgpt",
+        "stated": null,
+        "final": "chatgpt"
+      }
+    },
+    {
+      "id": "very_long_input",
+      "detected": "",
+      "stated": "x_REPEAT_200",
+      "expect": {
+        "detected": "direct",
+        "stated": "x_REPEAT_50",
+        "final": "x_REPEAT_50"
+      }
+    }
+  ],
+  "pipeline_scenario": {
+    "description": "Three example leads end to end, checking dedup of sources and dashboard numbers",
+    "leads": [
+      {
+        "name": "Sarah",
+        "email": "s@x.com",
+        "detected": "www.perplexity.ai",
+        "stated": ""
+      },
+      {
+        "name": "Omar",
+        "email": "o@x.com",
+        "detected": "direct",
+        "stated": "ChatGPT"
+      },
+      {
+        "name": "Li",
+        "email": "l@x.com",
+        "detected": "perplexity.ai",
+        "stated": " Perplexity "
+      }
+    ],
+    "expect": {
+      "source_names": [
+        "chatgpt",
+        "direct",
+        "perplexity"
+      ],
+      "per_source": {
+        "perplexity": 2,
+        "chatgpt": 1
+      },
+      "quality": {
+        "total_leads": 3,
+        "capture_rate": 100.0,
+        "direct_rate": 0.0,
+        "comparable_leads": 2,
+        "detection_accuracy": 50.0
+      }
+    }
+  },
+  "edge_scenarios": [
+    {
+      "id": "same_source_many_times_makes_one_row",
+      "leads": [
+        {
+          "name": "A",
+          "email": "a@x.com",
+          "detected": "chatgpt.com",
+          "stated": ""
+        },
+        {
+          "name": "B",
+          "email": "b@x.com",
+          "detected": "chat.openai.com",
+          "stated": ""
+        },
+        {
+          "name": "C",
+          "email": "c@x.com",
+          "detected": "direct",
+          "stated": "chat gpt"
+        }
+      ],
+      "expect": {
+        "source_names": [
+          "chatgpt",
+          "direct"
+        ],
+        "per_source": {
+          "chatgpt": 3
+        }
+      }
+    },
+    {
+      "id": "all_direct_means_blind",
+      "leads": [
+        {
+          "name": "A",
+          "email": "a@x.com",
+          "detected": "",
+          "stated": ""
+        },
+        {
+          "name": "B",
+          "email": "b@x.com",
+          "detected": "direct",
+          "stated": ""
+        }
+      ],
+      "expect": {
+        "source_names": [
+          "direct"
+        ],
+        "per_source": {
+          "direct": 2
+        },
+        "quality": {
+          "total_leads": 2,
+          "capture_rate": 0.0,
+          "direct_rate": 100.0,
+          "comparable_leads": 0,
+          "detection_accuracy": null
+        }
+      }
+    },
+    {
+      "id": "empty_database",
+      "leads": [],
+      "expect": {
+        "source_names": [],
+        "per_source": {},
+        "quality": {
+          "total_leads": 0,
+          "capture_rate": null,
+          "direct_rate": null,
+          "comparable_leads": 0,
+          "detection_accuracy": null
+        }
+      }
+    },
+    {
+      "id": "first_touch_vs_last_touch_stored",
+      "leads": [
+        {
+          "name": "Sarah",
+          "email": "s@x.com",
+          "detected": "chatgpt.com",
+          "stated": "",
+          "last": "www.linkedin.com"
+        },
+        {
+          "name": "Omar",
+          "email": "o@x.com",
+          "detected": "perplexity.ai",
+          "stated": ""
+        }
+      ],
+      "expect": {
+        "source_names": [
+          "chatgpt",
+          "linkedin",
+          "perplexity"
+        ],
+        "per_source": {
+          "chatgpt": 1,
+          "perplexity": 1
+        },
+        "last_by_name": {
+          "Sarah": "linkedin",
+          "Omar": "perplexity"
+        }
+      }
+    }
+  ],
+  "touch_cases": [
+    {
+      "id": "first_visit_from_chatgpt",
+      "existing_first": null,
+      "existing_last": null,
+      "search": "",
+      "referrer": "https://chatgpt.com/",
+      "own_host": "kingursa.com",
+      "expect": {
+        "first": "chatgpt.com",
+        "last": "chatgpt.com"
+      }
+    },
+    {
+      "id": "return_by_typing_url_keeps_chatgpt",
+      "existing_first": "chatgpt.com",
+      "existing_last": "chatgpt.com",
+      "search": "",
+      "referrer": "",
+      "own_host": "kingursa.com",
+      "expect": {
+        "first": "chatgpt.com",
+        "last": "chatgpt.com"
+      }
+    },
+    {
+      "id": "return_via_linkedin_changes_last_only",
+      "existing_first": "chatgpt.com",
+      "existing_last": "chatgpt.com",
+      "search": "",
+      "referrer": "https://www.linkedin.com/feed/",
+      "own_host": "kingursa.com",
+      "expect": {
+        "first": "chatgpt.com",
+        "last": "www.linkedin.com"
+      }
+    },
+    {
+      "id": "first_was_direct_then_real_source",
+      "existing_first": "direct",
+      "existing_last": "direct",
+      "search": "",
+      "referrer": "https://www.perplexity.ai/search/x",
+      "own_host": "kingursa.com",
+      "expect": {
+        "first": "www.perplexity.ai",
+        "last": "www.perplexity.ai"
+      }
+    },
+    {
+      "id": "utm_beats_referrer",
+      "existing_first": null,
+      "existing_last": null,
+      "search": "?utm_source=perplexity",
+      "referrer": "https://www.google.com/",
+      "own_host": "kingursa.com",
+      "expect": {
+        "first": "perplexity",
+        "last": "perplexity"
+      }
+    },
+    {
+      "id": "utm_uppercase_and_spaces",
+      "existing_first": null,
+      "existing_last": null,
+      "search": "?utm_source=%20ChatGPT%20",
+      "referrer": "",
+      "own_host": "kingursa.com",
+      "expect": {
+        "first": "chatgpt",
+        "last": "chatgpt"
+      }
+    },
+    {
+      "id": "empty_utm_falls_back_to_referrer",
+      "existing_first": null,
+      "existing_last": null,
+      "search": "?utm_source=",
+      "referrer": "https://gemini.google.com/",
+      "own_host": "kingursa.com",
+      "expect": {
+        "first": "gemini.google.com",
+        "last": "gemini.google.com"
+      }
+    },
+    {
+      "id": "internal_navigation_ignored",
+      "existing_first": "perplexity.ai",
+      "existing_last": "perplexity.ai",
+      "search": "",
+      "referrer": "https://www.kingursa.com/about",
+      "own_host": "kingursa.com",
+      "expect": {
+        "first": "perplexity.ai",
+        "last": "perplexity.ai"
+      }
+    },
+    {
+      "id": "garbage_referrer_is_direct",
+      "existing_first": null,
+      "existing_last": null,
+      "search": "",
+      "referrer": "not a url",
+      "own_host": "kingursa.com",
+      "expect": {
+        "first": "direct",
+        "last": "direct"
+      }
+    },
+    {
+      "id": "no_info_at_all",
+      "existing_first": null,
+      "existing_last": null,
+      "search": "",
+      "referrer": "",
+      "own_host": "kingursa.com",
+      "expect": {
+        "first": "direct",
+        "last": "direct"
+      }
+    }
+  ]
+}
