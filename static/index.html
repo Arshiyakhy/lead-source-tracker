@@ -1,0 +1,37 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<title>Ursa Agency - Contact</title>
+<style>
+  body { font-family: system-ui, sans-serif; max-width: 420px; margin: 40px auto; padding: 0 16px; }
+  label { display: block; margin-top: 14px; font-size: 14px; }
+  input { width: 100%; padding: 8px; margin-top: 4px; box-sizing: border-box; }
+  button { margin-top: 18px; padding: 10px 16px; cursor: pointer; }
+  small { color: #666; }
+</style>
+</head>
+<body>
+<div id="consent-banner" style="display:none;border:1px solid #ccc;border-radius:8px;padding:10px;margin-bottom:16px;font-size:13px">
+  We use a cookie to remember how you found us. Is that OK?
+  <div style="margin-top:8px">
+    <button id="consent-accept" type="button" style="margin:0 6px 0 0">Accept</button>
+    <button id="consent-decline" type="button" style="margin:0">No thanks</button>
+  </div>
+</div>
+<h2>Talk to us</h2>
+<form action="/submit" method="post">
+  <label>Name <input name="name" required></label>
+  <label>Email <input name="email" type="email" required></label>
+  <label>How did you hear about us? <small>(optional)</small>
+    <input name="stated_source" placeholder="e.g. ChatGPT, LinkedIn, a friend">
+  </label>
+  <input type="hidden" name="detected_source" id="detected_source">
+  <input type="hidden" name="last_source" id="last_source">
+  <button type="submit">Send</button>
+</form>
+
+<script src="/static/tracker.js"></script>
+<script>Tracker.run();</script>
+</body>
+</html>

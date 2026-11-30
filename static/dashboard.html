@@ -1,0 +1,59 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<title>Leads by source</title>
+<style>
+  body { font-family: system-ui, sans-serif; max-width: 640px; margin: 40px auto; padding: 0 16px; }
+  .bar-row { display: flex; align-items: center; gap: 10px; margin: 6px 0; font-size: 14px; }
+  .bar-label { width: 100px; }
+  .bar { background: #534AB7; height: 18px; border-radius: 3px; }
+  table { border-collapse: collapse; width: 100%; font-size: 13px; margin-top: 8px; }
+  th, td { text-align: left; padding: 6px; border-bottom: 1px solid #ddd; }
+  .kpi { border:1px solid #ddd; border-radius:8px; padding:10px 14px; min-width:120px; }
+  .kpi b { display:block; font-size:22px; font-weight:500; }
+  .kpi span { font-size:12px; color:#666; }
+  .mismatch { background: #FAEEDA; }
+</style>
+</head>
+<body>
+<h2>Data quality</h2>
+<div id="quality" style="display:flex;gap:10px;flex-wrap:wrap"></div>
+
+<h2>Leads by source</h2>
+<div id="bars"></div>
+
+<h3>Recent leads</h3>
+<p style="font-size:13px;color:#666">Highlighted rows: what we detected did not match what the person said.</p>
+<table>
+  <thead><tr><th>Name</th><th>First touch</th><th>They said</th><th>Last touch</th><th>Final source</th></tr></thead>
+  <tbody id="rows"></tbody>
+</table>
+
+<script>
+function esc(t){var d=document.createElement("div");d.textContent=t==null?"":t;return d.innerHTML;}
+fetch("/api/stats").then(r => r.json()).then(data => {
+  var q = data.quality;
+  function show(v) { return v === null ? "n/a" : v + "%"; }
+  document.getElementById("quality").innerHTML = [
+    [q.total_leads, "Total leads"],
+    [show(q.capture_rate), "Capture rate (source known)"],
+    [show(q.direct_rate), "Direct rate (blind spot)"],
+    [show(q.detection_accuracy), "Detection accuracy (" + q.comparable_leads + " checkable)"]
+  ].map(k => '<div class="kpi"><b>' + k[0] + '</b><span>' + k[1] + '</span></div>').join("");
+
+  var max = Math.max(1, ...data.per_source.map(s => s.leads));
+  document.getElementById("bars").innerHTML = data.per_source.map(s =>
+    '<div class="bar-row"><span class="bar-label">' + esc(s.source) + '</span>' +
+    '<div class="bar" style="width:' + (s.leads / max * 300) + 'px"></div>' +
+    '<span>' + s.leads + '</span></div>').join("");
+
+  document.getElementById("rows").innerHTML = data.recent.map(l => {
+    var mismatch = l.stated && l.stated !== l.detected;
+    return '<tr class="' + (mismatch ? "mismatch" : "") + '"><td>' + esc(l.name) + '</td><td>' +
+      esc(l.detected) + '</td><td>' + esc(l.stated) + '</td><td>' + esc(l.last) + '</td><td>' + esc(l.final) + '</td></tr>';
+  }).join("");
+});
+</script>
+</body>
+</html>
